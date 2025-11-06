@@ -16,6 +16,7 @@ class AccountMoveLine(models.Model):
                 line.price_unit = (line.line_total * 100 / 115) / qty
             else:
                 line.price_unit = 0.0
+            print("---19---account_move_line"*11, line.line_total)
 
     @api.onchange("price_unit", "quantity")
     def _onchange_price_unit(self):
@@ -26,6 +27,7 @@ class AccountMoveLine(models.Model):
                 line.line_total = line.price_unit * qty * 1.15
             else:
                 line.line_total = 0.0
+            print("---30---account_move_line"*11, line.line_total)
 
     def create(self, vals_list):
         for vals in vals_list:

@@ -30,12 +30,13 @@ class AccountMove(models.Model):
                 its_untaxed_amount = round(its_untaxed_amount, 2)
                 its_tax = round(total - its_untaxed_amount, 2)
                 
-                move.amount_discount = 0.0
-                move.amount_untaxed = its_untaxed_amount
-                move.amount_tax = its_tax
-                move.amount_total = total
-                move.amount_residual = total
-                move.amount_residual_signed = total
+                # move.amount_discount = 0.0
+                # move.amount_untaxed = its_untaxed_amount
+                # move.amount_tax = its_tax
+                # move.amount_total = total
+                # move.amount_residual = total
+                # move.amount_residual_signed = total
+                # print("---39---account_move"*11, move.amount_total, move.amount_untaxed, subtotal)
             except ZeroDivisionError:
                 continue
             except Exception as e:
